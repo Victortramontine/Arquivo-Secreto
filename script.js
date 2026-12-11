@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
             Esses 2 não são letras`
         },
         {
-            normal:`eu sei que o ano nem acabou, mas tenho que dizer que apartir do Meio do ano que começei a te ver ele so melhorou e principalmente nesse final de ano que a gente começou a se ver com mais frequencia, queria muito tentar de ver com mais fre9uencia no ano que vem, igual foi nesse final de ano
+            normal:`eu sei que o ano nem acabou, mas saiba que passar ele ao seu lado fez com que se tornasse um dos melhores da minha vida, mas tenho que dizer que apartir do Meio do ano que começei a te ver ele so melhorou e principalmente nesse final de ano que a gente começou a se ver com mais frequencia, queria muito tentar de ver com mais fre9uencia no ano que vem, igual foi nesse final de ano
             
             bom eu sei que to enrolando demais então espero que se diVirta com tudo`,
             uv:`
