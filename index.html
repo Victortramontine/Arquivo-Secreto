@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquivo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="overlay" id="area">
+    <div class="lanterna-uv" id="lanterna"></div>
+
+    <div class="camada-tela" id="camada-normal">
+        <p id="texto" class="texto-pagina"></p>
+
+        <div class="anotacao-layout escondido" id="anotacao-normal">
+            <h2 class="titulo-anotacao">Anotação</h2>
+            <p class="dica-item" id="dica-inicial"></p>
+
+            <form class="form-anotacao" id="form-senha" autocomplete="off">
+                <input 
+                    type="text" 
+                    id="input-senha" 
+                    placeholder="Escrever anotação..." 
+                    maxlength="25"
+                />
+                <button type="submit" id="btn-verificar">Confirmar</button>
+            </form>
+
+            <p class="feedback-erro" id="feedback-erro"></p>
+
+            <div class="lista-dicas" id="dicas-acumuladas-normal"></div>
+        </div>
+    </div>
+
+    <div class="camada-tela" id="camada-uv">
+        <p id="texto-uv" class="texto-pagina"></p>
+
+        <div class="anotacao-layout escondido" id="anotacao-uv">
+            <h2 class="titulo-anotacao">Anotação</h2>
+            <p class="dica-item" id="dica-inicial-uv"></p>
+
+            <div class="espaco-form-uv"></div>
+            <p class="feedback-erro" id="feedback-erro-uv"></p>
+
+            <div class="lista-dicas" id="dicas-acumuladas-uv"></div>
+        </div>
+    </div>
+
+    <div class="indicador" id="indicador"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

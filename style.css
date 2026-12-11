@@ -1,0 +1,239 @@
+@font-face {
+    font-family: 'Alchemy';
+    src: url('fonts/alchemy.ttf') format('truetype');
+}
+
+* {
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    margin: 0;
+    background: url("img/Fundo2.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    overflow: hidden;
+}
+
+.overlay {
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.45);
+    position: relative;
+    cursor: pointer;
+    --x: -500px;
+    --y: -500px;
+    --raio: 0px;
+}
+
+.overlay.uv-ativo {
+    --raio: 140px;
+    background: rgba(8, 0, 22, 0.78);
+}
+
+/* Halo roxo da lanterna */
+.lanterna-uv {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        circle var(--raio) at var(--x) var(--y),
+        rgba(138, 43, 226, 0.35) 0%,
+        rgba(75, 0, 130, 0.14) 65%,
+        transparent 100%
+    );
+    z-index: 4;
+}
+
+.camada-tela {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 12%;
+}
+
+#camada-normal {
+    z-index: 2;
+}
+
+#camada-uv {
+    z-index: 3;
+    pointer-events: none;
+    clip-path: circle(var(--raio) at var(--x) var(--y));
+}
+
+.escondido {
+    display: none !important;
+}
+
+/* ================= PÁGINAS DE LEITURA ================= */
+.texto-pagina {
+    font-family: 'Alchemy', serif;
+    font-size: 28px;
+    line-height: 1.8;
+    margin: 0;
+    transition: opacity 0.25s ease;
+}
+
+#texto {
+    color: #ffffff;
+    text-shadow: 2px 2px 6px black;
+}
+
+#texto-uv {
+    color: #e066ff;
+    text-shadow: 0 0 10px #d500f9, 0 0 22px #651fff;
+}
+
+.pista-uv {
+    color: #e066ff;
+    text-shadow: 0 0 10px #d500f9, 0 0 22px #651fff;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* ================= PÁGINA DE ANOTAÇÃO (MINIMALISTA) ================= */
+.anotacao-layout {
+    width: 100%;
+    max-width: 780px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Alchemy', serif;
+}
+
+.titulo-anotacao {
+    font-size: 32px;
+    font-weight: normal;
+    margin: 0 0 18px 0;
+    letter-spacing: 1px;
+    color: #ffffff;
+    text-shadow: 2px 2px 6px black;
+}
+
+.dica-item {
+    font-size: 24px;
+    line-height: 1.6;
+    margin: 0 0 14px 0;
+    color: #ffffff;
+    text-shadow: 2px 2px 6px black;
+}
+
+/* Mantém os textos normais invisíveis dentro da camada UV para NÃO duplicar,
+   mas preserva o espaço exato deles para alinhar a pista secreta */
+#camada-uv .titulo-anotacao,
+#camada-uv .dica-normal-fantasma {
+    visibility: hidden;
+}
+
+/* Apenas a pista secreta fica visível dentro da luz negra */
+#camada-uv .pista-uv {
+    visibility: visible;
+    color: #e066ff;
+    text-shadow: 0 0 10px #d500f9, 0 0 22px #651fff;
+}
+
+/* Campo de digitação discreto */
+.form-anotacao,
+.espaco-form-uv {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 46px;
+    margin: 10px 0 6px 0;
+}
+
+#input-senha {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+    color: #ffffff;
+    font-family: 'Alchemy', serif;
+    font-size: 22px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 6px 10px;
+    width: 260px;
+    outline: none;
+    text-shadow: 1px 1px 4px black;
+    user-select: text;
+}
+
+#input-senha::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+    text-transform: none;
+    letter-spacing: 0.5px;
+}
+
+#input-senha:focus {
+    border-bottom-color: #ffffff;
+}
+
+#btn-verificar {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+    font-family: 'Alchemy', serif;
+    font-size: 18px;
+    padding: 6px 16px;
+    cursor: pointer;
+    text-shadow: 1px 1px 4px black;
+    transition: opacity 0.2s, border-color 0.2s;
+}
+
+#btn-verificar:hover {
+    border-color: #ffffff;
+}
+
+.feedback-erro {
+    font-size: 18px;
+    min-height: 24px;
+    margin: 4px 0 16px 0;
+    color: #ff7b7b;
+    text-shadow: 1px 1px 4px black;
+}
+
+#camada-uv .feedback-erro {
+    visibility: hidden;
+}
+
+.lista-dicas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-top: 6px;
+}
+
+.indicador {
+    position: absolute;
+    bottom: 24px;
+    right: 32px;
+    font-family: 'Alchemy', serif;
+    font-size: 18px;
+    opacity: 0.7;
+    text-shadow: 1px 1px 4px black;
+    z-index: 5;
+}
+
+@media (max-width: 768px) {
+    .camada-tela {
+        padding: 0 6%;
+    }
+    .texto-pagina {
+        font-size: 20px;
+    }
+    .titulo-anotacao {
+        font-size: 26px;
+    }
+    .dica-item {
+        font-size: 19px;
+    }
+}
